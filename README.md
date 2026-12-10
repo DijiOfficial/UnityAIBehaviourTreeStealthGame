@@ -83,6 +83,10 @@ Based on Unity's patrol node, rewritten to drive my animator:
 
 The meter is shown above each guard, and on indicators at the edge of the screen for guards that are off camera (`ScreenSpaceUIIndicatorManager`).
 
+![The tree running live while the detection meter fills](Docs/Detection.gif)
+
+*The tree live in the editor: the detection branch takes over as the meter fills above the guard.*
+
 ![On-screen indicators](Docs/Indicators.jpg)
 
 #### Attack (`AttackPlayerAction`)
@@ -90,6 +94,10 @@ The meter is shown above each guard, and on indicators at the edge of the screen
 - Spawns a rifle in the guard's hand and fires every 1.2 s, aimed at a random point near the player, so a moving player can survive a few shots.
 - If the player breaks line of sight, the guard runs to their last known position, then stops and sweeps 60° left and right to look for them.
 - After **20 seconds** without finding the player, the guard puts the rifle away, plays a "lost them" line and returns to its patrol.
+
+![A guard shooting and searching](Docs/Search.gif)
+
+*Hiding after being spotted: the attack branch keeps running while the guard shoots and searches (2x speed).*
 
 | Taking a guard out from behind | Getting caught |
 |---|---|
@@ -102,6 +110,9 @@ The meter is shown above each guard, and on indicators at the edge of the screen
 - **Targets**: three guards are marked as targets, with their distance always on screen. The `GameManager` listens for their deaths and shows the victory screen when all three are down.
 - **Stealth kills**: a trigger sphere around the player counts the guards in range and shows a prompt. Attacking pauses the guard's tree, moves the player into position and plays the kill.
 - **Homing kunai**: lock on with Tab, then throw. The knife predicts where the guard is going and weaves towards it. You only carry a few.
+
+  ![Locking on and throwing a kunai](Docs/Kunai.gif)
+
 - **Parkour**: vaulting, climbing and ledge movement come from the [Dynamic Parkour System](https://github.com/knela96/Dynamic-Parkour-System) by Èric Canela (MIT licence), hooked into my player script.
 - **Feedback**: guards pick one of six death animations at random and play voice lines when they spot or lose you. There is a game over screen with a restart button.
 
